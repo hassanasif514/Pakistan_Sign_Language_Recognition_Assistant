@@ -18,6 +18,8 @@ Keys:
     c        save the current features with the target letter
              -> processed_dataset/live_samples.csv
     t        hide / show the top 3 letters
+    f        flip x-mirroring of the camera features for the current model
+             (to confirm a model's orientation during live tests)
 
 Plugging in a model (Hassan's KNN/SVM/RF or any other): save it to
 models/<name>.joblib as a fitted scikit-learn estimator or Pipeline that takes
@@ -54,6 +56,8 @@ import camera_pipeline as cp  # noqa: E402
 import config  # noqa: E402
 
 LIVE_RESULTS_CSV = config.RESULTS_DIR / "live_results.csv"
+LIVE_RESULTS_HEADER = ["time", "model", "tester", "condition", "true", "shown", "top1", "top1_conf",
+                       "threshold", "window", "x_mirrored"]
 LIVE_SAMPLES_CSV = ROOT / "processed_dataset" / "live_samples.csv"
 
 # Urdu letters and English text are drawn with separate fonts, because Urdu
@@ -315,6 +319,11 @@ def main():
 
     hands = ("Right", "Left") if args.any_hand else ("Right",)
     smoother = Smoother(args.window, args.min_votes, args.threshold)
+    results_csv = LIVE_RESULTS_CSV
+    if results_csv.exists():
+        with open(results_csv, encoding="utf-8") as f:
+            if f.readline().strip().split(",") != LIVE_RESULTS_HEADER:
+                results_csv = config.RESULTS_DIR / "live_results_v2.csv"  # old file has no x_mirrored column
     targets = sorted(model.classes, key=lambda c: config.ROMAN.get(c, c))
     target_index = 0
     show_top = True
@@ -349,7 +358,8 @@ def main():
             green, grey, white, yellow = (80, 220, 80), (170, 170, 170), (255, 255, 255), (0, 220, 255)
             items = [
                 (letter_text(shown, urdu_ok), (20, 15), 64, green if shown else grey),
-                (f"{status}   {fps:.0f} fps   model: {model.name}", (20, 105), 20, white),
+                (f"{status}   {fps:.0f} fps   model: {model.name}{' (x mirrored)' if model.flip_x else ''}",
+                 (20, 105), 20, white),
                 (f"target (n/b): {letter_text(target, urdu_ok)}", (20, frame.shape[0] - 45), 26, yellow),
             ]
             if show_top:
@@ -381,12 +391,10 @@ def main():
             elif key in (ord("n"), ord("b")) and targets:
                 target_index = (target_index + (1 if key == ord("n") else -1)) % len(targets)
             elif key == ord(" ") and target:
-                append_row(LIVE_RESULTS_CSV,
-                           ["time", "model", "tester", "condition", "true", "shown", "top1", "top1_conf",
-                            "threshold", "window"],
+                append_row(results_csv, LIVE_RESULTS_HEADER,
                            [datetime.now().isoformat(timespec="seconds"), model.name, args.tester, args.condition,
                             target, shown or "unknown", top[0][0] if top else "", f"{top[0][1]:.3f}" if top else "",
-                            args.threshold, args.window])
+                            args.threshold, args.window, model.flip_x])
                 correct = shown == target
                 message = f"logged: {config.ROMAN.get(target, target)} -> " \
                           f"{config.ROMAN.get(shown, shown) if shown else 'unknown'} ({'right' if correct else 'wrong'})"
@@ -401,6 +409,10 @@ def main():
                 message_until = now + 1.0
             elif key == ord("t"):
                 show_top = not show_top
+            elif key == ord("f"):
+                model.flip_x = not model.flip_x
+                smoother.reset()
+                message, message_until = f"x mirrored: {model.flip_x}", now + 2
 
         camera.release()
         cv2.destroyAllWindows()
