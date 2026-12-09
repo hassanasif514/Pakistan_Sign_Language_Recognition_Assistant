@@ -1,0 +1,5 @@
+name,model,arm,train_rows,old_rows,old_x_reflected,parameters,cv_f1,cv_accuracy,train_accuracy,accuracy,precision,recall,f1,samples,evaluated_classes,elapsed_seconds
+knn_baseline_ualpha_original,knn_baseline,ualpha_original,2524,0,False,{},0.8465846449834921,0.8540517175191072,0.9163518618456556,0.9007444168734491,0.8954086529716782,0.8954545454545455,0.8922293436951823,403,35,0.26
+knn_tuned_ualpha_original,knn_tuned,ualpha_original,2524,0,False,"{""kneighborsclassifier__n_neighbors"": 1}",0.8634872093652094,0.8717095868537187,1.0,0.8933002481389578,0.8899557585271871,0.887142857142857,0.8867409484925013,403,35,0.72
+svm_ualpha_original,svm,ualpha_original,2524,0,False,"{""svc__C"": 1, ""svc__kernel"": ""linear""}",0.9180720079688856,0.9241234713500667,0.9692390717754992,0.9280397022332506,0.9262304362304363,0.922077922077922,0.9214505338232046,403,35,0.86
+rf_ualpha_original,rf,ualpha_original,2524,0,False,"{""max_depth"": null, ""min_samples_leaf"": 2, ""min_samples_split"": 2, ""n_estimators"": 100}",0.901680225303665,0.9068578951477851,0.9994603345925526,0.9230769230769231,0.9208411569756106,0.9177489177489176,0.9152299906212947,403,35,69.46

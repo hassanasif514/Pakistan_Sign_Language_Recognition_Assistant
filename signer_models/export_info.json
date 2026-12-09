@@ -1,0 +1,7 @@
+{
+  "model": "svm_ualpha_augmented",
+  "python": "3.10.11",
+  "scikit_learn": "1.7.2",
+  "inputs": "57 raw geometrically normalised UAlpha feature values, same handedness convention; scaler included when applicable",
+  "confidence": "SVC uses decision_function, not calibrated probabilities; do not interpret scores as probabilities"
+}

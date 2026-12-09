@@ -1,0 +1,4 @@
+features,feature_count,mean_cv_accuracy,mean_cv_f1,note
+coordinates,42,0.9329988601304894,0.9294299117032337,"exploratory, fixed SVM hyperparameters, 35 classes, no test access"
+angles,15,0.8436858902457222,0.8431675830101694,"exploratory, fixed SVM hyperparameters, 35 classes, no test access"
+all,57,0.9341659297321444,0.9301831268961291,"exploratory, fixed SVM hyperparameters, 35 classes, no test access"
