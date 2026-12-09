@@ -1,0 +1,13 @@
+hidden_layer_sizes,alpha,balance,accuracy,macro_f1,size,evaluated_on
+"(256, 128)",0.01,True,0.9526,0.9433,384,"unseen signers (UAlpha40, 5 folds)"
+"(128, 64)",0.01,False,0.9514,0.9408,192,"unseen signers (UAlpha40, 5 folds)"
+"(128, 64)",0.1,False,0.9511,0.9404,192,"unseen signers (UAlpha40, 5 folds)"
+"(256, 128)",0.001,True,0.9501,0.9401,384,"unseen signers (UAlpha40, 5 folds)"
+"(128, 64)",0.1,True,0.9498,0.9399,192,"unseen signers (UAlpha40, 5 folds)"
+"(256, 128)",0.001,False,0.9492,0.9393,384,"unseen signers (UAlpha40, 5 folds)"
+"(128, 64)",0.001,False,0.9495,0.9389,192,"unseen signers (UAlpha40, 5 folds)"
+"(128, 64)",0.01,True,0.9489,0.9388,192,"unseen signers (UAlpha40, 5 folds)"
+"(128, 64)",0.001,True,0.9486,0.9383,192,"unseen signers (UAlpha40, 5 folds)"
+"(256, 128)",0.01,False,0.9467,0.9356,384,"unseen signers (UAlpha40, 5 folds)"
+"(256, 128)",0.1,True,0.946,0.9348,384,"unseen signers (UAlpha40, 5 folds)"
+"(256, 128)",0.1,False,0.9439,0.932,384,"unseen signers (UAlpha40, 5 folds)"
