@@ -23,6 +23,7 @@ UALPHA_LABEL_FIX = {"\u0649": "\u06cc"}
 UALPHA_FLIP_X = True
 
 MODELS_DIR = ROOT / "models"
+SIGNER_MODELS_DIR = ROOT / "signer_models"  # Hassan's KNN/SVM/RF (model_training/)
 RESULTS_DIR = ROOT / "results"
 
 SEED = 42

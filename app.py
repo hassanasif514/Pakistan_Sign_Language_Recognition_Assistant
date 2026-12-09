@@ -6,11 +6,12 @@ Webcam -> MediaPipe hand landmarks -> camera_pipeline.extract_features()
 Run from the repo root:
     python app.py                                # models/mlp.joblib
     python app.py --model models/svm.joblib      # any model in models/
+    python app.py --model signer_models/psl_model.joblib   # Hassan's selected SVM
     python app.py --condition room --tester shoaib   # labels for live-test logs
 
 Keys:
     q        quit
-    m        switch to the next model in models/ (new files are picked up)
+    m        switch to the next model in models/ or signer_models/ (new files are picked up)
     n / b    next / previous target letter (for logging and capture)
     space    log one live-test trial: target vs what's on screen
              -> results/live_results.csv
@@ -24,7 +25,9 @@ the 57 camera_pipeline features in camera_pipeline.feature_columns order and
 does its own scaling (put the scaler inside the Pipeline). predict_proba is
 used when the model has it (SVC needs probability=True); otherwise the app
 falls back to decision_function or predict. Labels can be the Urdu letters
-(with or without the hidden U+202C) or anything str() can show.
+(with or without the hidden U+202C) or anything str() can show. Models whose
+labels are UAlpha class ids (Hassan's signer_models/) are read through the
+class_id_mapping.csv beside them and get x flipped to UAlpha's orientation.
 """
 import argparse
 import collections
@@ -75,6 +78,9 @@ LATIN_FONTS = [
 ]
 
 
+X_SIGN = np.array([-1.0 if c.endswith("_x") else 1.0 for c in cp.feature_columns])
+
+
 # ---------------------------------------------------------------------------
 # Models
 # ---------------------------------------------------------------------------
@@ -97,10 +103,21 @@ class LiveModel:
         if names is not None and list(names) != list(cp.feature_columns):
             raise ValueError(f"{self.path.name} was trained with different feature columns")
         self.use_frame = names is not None
-        self.classes = [clean(c) for c in self.model.classes_]
+        self.flip_x = False
+        if all(isinstance(c, (int, np.integer)) for c in self.model.classes_):
+            # Hassan's models (model_training/) predict UAlpha class ids and were trained on
+            # UAlpha rows as-is, which are mirrored compared with the camera (see config.UALPHA_FLIP_X)
+            mapping = pd.read_csv(self.path.parent / "class_id_mapping.csv", encoding="utf-8-sig")
+            urdu = dict(zip(mapping["class_id"], mapping["urdu_label"]))
+            self.classes = [clean(config.UALPHA_LABEL_FIX.get(urdu[c], urdu[c])) for c in self.model.classes_]
+            self.flip_x = config.UALPHA_FLIP_X
+        else:
+            self.classes = [clean(c) for c in self.model.classes_]
 
     def predict(self, features):
         """Return (labels, probabilities) for one 1x57 feature vector."""
+        if self.flip_x:
+            features = features * X_SIGN
         x = pd.DataFrame(features, columns=cp.feature_columns) if self.use_frame else features
         if hasattr(self.model, "predict_proba"):
             try:
@@ -117,7 +134,7 @@ class LiveModel:
 
 
 def find_models():
-    return sorted(config.MODELS_DIR.glob("*.joblib"))
+    return sorted(config.MODELS_DIR.glob("*.joblib")) + sorted(config.SIGNER_MODELS_DIR.glob("*.joblib"))
 
 
 # ---------------------------------------------------------------------------
