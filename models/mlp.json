@@ -1,0 +1,159 @@
+{
+  "model": "MLPClassifier in Pipeline(StandardScaler, MLPClassifier)",
+  "files": {
+    "mlp.joblib": "trained on all rows; use this in the live app",
+    "mlp_eval.joblib": "trained on the training split only; use this for offline comparison"
+  },
+  "created": "2026-12-09T07:11:38+00:00",
+  "sklearn_version": "1.9.1",
+  "settings": {
+    "hidden_layer_sizes": [
+      256,
+      128
+    ],
+    "alpha": 0.01,
+    "balance": true,
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "letters": [
+    "ء",
+    "ا",
+    "ب",
+    "ت",
+    "ث",
+    "ج",
+    "ح",
+    "خ",
+    "د",
+    "ذ",
+    "ر",
+    "ز",
+    "س",
+    "ش",
+    "ص",
+    "ض",
+    "ط",
+    "ظ",
+    "ع",
+    "غ",
+    "ف",
+    "ق",
+    "ل",
+    "م",
+    "ن",
+    "و",
+    "ٹ",
+    "پ",
+    "چ",
+    "ڈ",
+    "ڑ",
+    "ژ",
+    "ک",
+    "گ",
+    "ں",
+    "ھ",
+    "ہ",
+    "ی",
+    "ے"
+  ],
+  "feature_columns": [
+    "point_0_x",
+    "point_0_y",
+    "point_1_x",
+    "point_1_y",
+    "point_2_x",
+    "point_2_y",
+    "point_3_x",
+    "point_3_y",
+    "point_4_x",
+    "point_4_y",
+    "point_5_x",
+    "point_5_y",
+    "point_6_x",
+    "point_6_y",
+    "point_7_x",
+    "point_7_y",
+    "point_8_x",
+    "point_8_y",
+    "point_9_x",
+    "point_9_y",
+    "point_10_x",
+    "point_10_y",
+    "point_11_x",
+    "point_11_y",
+    "point_12_x",
+    "point_12_y",
+    "point_13_x",
+    "point_13_y",
+    "point_14_x",
+    "point_14_y",
+    "point_15_x",
+    "point_15_y",
+    "point_16_x",
+    "point_16_y",
+    "point_17_x",
+    "point_17_y",
+    "point_18_x",
+    "point_18_y",
+    "point_19_x",
+    "point_19_y",
+    "point_20_x",
+    "point_20_y",
+    "thumb_angle_1",
+    "thumb_angle_2",
+    "thumb_angle_3",
+    "index_angle_1",
+    "index_angle_2",
+    "index_angle_3",
+    "middle_angle_1",
+    "middle_angle_2",
+    "middle_angle_3",
+    "ring_angle_1",
+    "ring_angle_2",
+    "ring_angle_3",
+    "pinky_angle_1",
+    "pinky_angle_2",
+    "pinky_angle_3"
+  ],
+  "training_data": {
+    "openpose": "processed_dataset/augmented_features.csv (labels stripped of U+202C)",
+    "ualpha": "processed_dataset/ualpha/new_augmented_features.csv (exact repeats dropped, ى mapped to ی, x flipped: True)"
+  },
+  "rows": {
+    "original": {
+      "openpose": 1641,
+      "ualpha": 3188
+    },
+    "all": {
+      "ualpha": 18651,
+      "openpose": 4923
+    }
+  },
+  "scores": {
+    "source_id_split": {
+      "accuracy": 0.9679,
+      "macro_f1": 0.9648,
+      "split": "stand-in StratifiedGroupKFold(5), fold 0, seed 42"
+    },
+    "unseen_signers": {
+      "accuracy": 0.9526,
+      "macro_f1": 0.9433,
+      "letters_tested": 36,
+      "folds": 5
+    },
+    "leave_one_video_out": {
+      "accuracy": 0.8055,
+      "macro_f1": 0.7869,
+      "letters_tested": 19,
+      "folds": 49
+    },
+    "live": null
+  },
+  "suggested_threshold": {
+    "threshold": 0.3,
+    "accuracy_when_shown": 0.953,
+    "share_shown": 1.0,
+    "target": 0.9
+  }
+}
